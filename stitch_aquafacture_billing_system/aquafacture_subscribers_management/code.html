@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AquaFacture | Subscriber Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        .animate-slide-in { animation: slideInRight 0.3s ease-out forwards; }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#bec6e0",
+                        "on-background": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#006a61",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#7c839b",
+                        "surface": "#f7f9fb",
+                        "surface-container-high": "#e6e8ea",
+                        "outline-variant": "#c6c6cd",
+                        "secondary-container": "#86f2e4",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "tertiary-container": "#00201c",
+                        "outline": "#76777d",
+                        "tertiary-fixed": "#71f8e4",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "on-tertiary-fixed": "#00201c",
+                        "on-secondary-fixed-variant": "#005049",
+                        "surface-tint": "#565e74",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-container": "#009485",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-fixed": "#131b2e",
+                        "on-tertiary-fixed-variant": "#005048",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "background": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-container": "#006f66",
+                        "surface-container": "#eceef0",
+                        "tertiary": "#000000",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "primary": "#000000",
+                        "on-secondary-fixed": "#00201d",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#45464d",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#89f5e7",
+                        "primary-container": "#131b2e",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#4fdbc8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "base": "4px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-mono": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-lg overflow-x-hidden">
+<!-- Side Navigation Shell -->
+<aside class="bg-surface-container-lowest dark:bg-surface-container-lowest h-screen w-64 fixed left-0 top-0 border-r border-outline-variant dark:border-outline-variant flex flex-col p-4 gap-2 z-50">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-secondary dark:text-secondary-fixed leading-tight">AquaFacture</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Water Management</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1 overflow-y-auto scrollbar-hide">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-body-sm text-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-secondary-container text-on-secondary-container rounded-lg font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-body-sm text-body-sm">Subscribers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">speed</span>
+<span class="font-body-sm text-body-sm">Water Meters</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+<span class="font-body-sm text-body-sm">Meter Readings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-body-sm text-body-sm">Tariffs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span class="font-body-sm text-body-sm">Invoices</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span class="font-body-sm text-body-sm">Payments</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="font-body-sm text-body-sm">Reports</span>
+</a>
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">person_outline</span>
+<span class="font-body-sm text-body-sm">Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-body-sm text-body-sm">Settings</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Top App Bar -->
+<header class="bg-surface dark:bg-surface text-on-surface dark:text-on-surface font-body-lg sticky top-0 z-40 flex justify-between items-center w-full h-16 px-gutter ml-64 max-w-[calc(100%-16rem)] border-b border-outline-variant dark:border-outline-variant">
+<div class="flex items-center gap-4 w-1/3">
+<div class="relative w-full max-w-sm">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-secondary text-body-sm placeholder:text-on-surface-variant/60" placeholder="Quick search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">domain</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-1"></div>
+<div class="flex items-center gap-3 pl-2 cursor-pointer group">
+<div class="text-right">
+<p class="font-body-sm font-semibold leading-none">Admin User</p>
+<p class="text-[11px] text-on-surface-variant">Systems HQ</p>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional corporate headshot of a middle-aged water utility administrator, clean studio lighting, soft gray background, wearing a modern business casual navy shirt, high-resolution photography with a focus on a friendly and authoritative expression, corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIZRgm09ESfP3bWCeyX1zqAHoLtjhT-Q5I8GUBfQda7RMntQtpWbvbKGWnOq2Ld9UlzQHqI_cFGFq-fSHdRh736xlsaLiD7E6w0Y8s8J5JpEqWDlh50Q--Vs7XDPPKJpOWFj5JIm8yMBdYaU9W8urEazccDaF2X7b3mW5IGTBV_2Nq01JmalImJyfax7v_6shSUwfrxKQwYEWsE0RlRmljGx77E4ojzN7w-AvEeb4WaZPjqiVfoea5aXRZIaZM7JvjheQreXZQxTe0"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 p-gutter min-h-[calc(100vh-4rem)]">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row justify-between items-end md:items-center gap-4 mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Subscribers</h2>
+<p class="text-on-surface-variant">Manage customer records, meter assignments, and subscription status.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg font-medium text-body-sm hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+                    Filter
+                </button>
+<button class="flex items-center gap-2 px-5 py-2.5 bg-secondary text-white rounded-lg font-semibold text-body-sm hover:opacity-90 shadow-sm transition-all active:scale-[0.98]" onclick="toggleSlideOver()">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+                    Add Subscriber
+                </button>
+</div>
+</div>
+<!-- Data Grid Layout (Bento Style) -->
+<div class="grid grid-cols-1 gap-6">
+<!-- Table Container -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant">Customer ID</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant">Full Name</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant">Phone Number</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant">Service Address</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant">Registration Date</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant">Status</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-label-mono text-label-mono text-secondary">#AF-2024-001</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs">JD</div>
+<span class="font-medium">Jonathan Doe</span>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-sm">+1 (555) 012-3456</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-sm max-w-[200px] truncate">124 Bluebell Way, Waterside Estates</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-sm">Oct 12, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+<span class="w-1.5 h-1.5 rounded-full bg-green-600 mr-1.5"></span>
+                                        Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-secondary p-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-label-mono text-label-mono text-secondary">#AF-2024-002</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold text-xs">SM</div>
+<span class="font-medium">Sarah Miller</span>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-sm">+1 (555) 098-7654</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-sm max-w-[200px] truncate">45 Oak Ridge, Hillview</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-sm">Nov 05, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-700">
+<span class="w-1.5 h-1.5 rounded-full bg-red-600 mr-1.5"></span>
+                                        Inactive
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-secondary p-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-label-mono text-label-mono text-secondary">#AF-2024-003</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs">RK</div>
+<span class="font-medium">Robert Kenedy</span>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-sm">+1 (555) 234-5678</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-sm max-w-[200px] truncate">888 Industrial Ave, Tech Park</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-sm">Jan 14, 2024</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+<span class="w-1.5 h-1.5 rounded-full bg-green-600 mr-1.5"></span>
+                                        Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-secondary p-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-label-mono text-label-mono text-secondary">#AF-2024-004</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold text-xs">EL</div>
+<span class="font-medium">Emily Lawson</span>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-sm">+1 (555) 876-5432</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-sm max-w-[200px] truncate">12 Maple Court, Suburbia</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-sm">Feb 22, 2024</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+<span class="w-1.5 h-1.5 rounded-full bg-green-600 mr-1.5"></span>
+                                        Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-secondary p-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between px-6 py-4 bg-surface-container-lowest border-t border-outline-variant">
+<p class="text-body-sm text-on-surface-variant">Showing 1 to 4 of 128 subscribers</p>
+<div class="flex gap-2">
+<button class="px-3 py-1 border border-outline-variant rounded-md text-xs font-medium hover:bg-surface-container transition-colors disabled:opacity-50">Previous</button>
+<button class="px-3 py-1 bg-secondary text-white rounded-md text-xs font-medium">1</button>
+<button class="px-3 py-1 border border-outline-variant rounded-md text-xs font-medium hover:bg-surface-container transition-colors">2</button>
+<button class="px-3 py-1 border border-outline-variant rounded-md text-xs font-medium hover:bg-surface-container transition-colors">3</button>
+<button class="px-3 py-1 border border-outline-variant rounded-md text-xs font-medium hover:bg-surface-container transition-colors">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Slide-over Form Overlay (Background Dim) -->
+<div class="fixed inset-0 bg-on-background/40 backdrop-blur-[2px] z-[60] transition-opacity duration-300 opacity-100 flex justify-end" id="slideOverOverlay" onclick="toggleSlideOver()">
+<!-- Slide-over Panel -->
+<div class="h-full w-full max-w-md bg-surface-container-lowest shadow-2xl animate-slide-in flex flex-col" id="slideOverPanel" onclick="event.stopPropagation()">
+<!-- Header -->
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">New Subscriber</h3>
+<p class="text-body-sm text-on-surface-variant">Register a new customer account.</p>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors" onclick="toggleSlideOver()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Form Body -->
+<form class="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-hide">
+<div class="space-y-4">
+<h4 class="text-xs font-bold uppercase tracking-widest text-secondary">Customer Identity</h4>
+<div class="space-y-2">
+<label class="block text-xs font-semibold text-on-surface-variant">Full Name</label>
+<input class="w-full bg-white border border-outline px-4 py-2.5 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all" placeholder="e.g. Michael Chen" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-semibold text-on-surface-variant">Phone Number</label>
+<input class="w-full bg-white border border-outline px-4 py-2.5 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all" placeholder="+1 (000) 000-0000" type="tel"/>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-semibold text-on-surface-variant">Email Address (Optional)</label>
+<input class="w-full bg-white border border-outline px-4 py-2.5 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all" placeholder="customer@example.com" type="email"/>
+</div>
+</div>
+<div class="space-y-4 pt-4 border-t border-outline-variant/30">
+<h4 class="text-xs font-bold uppercase tracking-widest text-secondary">Service Location</h4>
+<div class="space-y-2">
+<label class="block text-xs font-semibold text-on-surface-variant">Service Address</label>
+<textarea class="w-full bg-white border border-outline px-4 py-2.5 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all resize-none" placeholder="Street name, house number, area..." rows="3"></textarea>
+</div>
+</div>
+<div class="space-y-4 pt-4 border-t border-outline-variant/30">
+<h4 class="text-xs font-bold uppercase tracking-widest text-secondary">Initial Setup</h4>
+<div class="space-y-2">
+<label class="block text-xs font-semibold text-on-surface-variant">Assign Water Meter</label>
+<div class="relative">
+<select class="w-full bg-white border border-outline px-4 py-2.5 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all appearance-none">
+<option value="">Select a meter ID</option>
+<option value="MT-9001">MT-9001 (Residential Standard)</option>
+<option value="MT-9002">MT-9002 (Residential Standard)</option>
+<option value="MT-5001">MT-5001 (Commercial High-Flow)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">keyboard_arrow_down</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-semibold text-on-surface-variant">Tariff Plan</label>
+<div class="grid grid-cols-2 gap-3">
+<label class="cursor-pointer border border-secondary bg-secondary-container/10 p-3 rounded-lg flex items-center gap-3">
+<input checked="" class="text-secondary focus:ring-secondary" name="tariff" type="radio"/>
+<span class="text-body-sm font-medium">Standard</span>
+</label>
+<label class="cursor-pointer border border-outline p-3 rounded-lg flex items-center gap-3 hover:bg-surface-container transition-colors">
+<input class="text-secondary focus:ring-secondary" name="tariff" type="radio"/>
+<span class="text-body-sm font-medium">Industrial</span>
+</label>
+</div>
+</div>
+</div>
+</form>
+<!-- Footer Actions -->
+<div class="p-6 border-t border-outline-variant bg-surface flex gap-3">
+<button class="flex-1 px-4 py-2.5 border border-outline-variant rounded-lg font-semibold text-on-surface-variant hover:bg-surface-container-high transition-colors" onclick="toggleSlideOver()">
+                    Cancel
+                </button>
+<button class="flex-1 px-4 py-2.5 bg-secondary text-white rounded-lg font-semibold hover:opacity-90 shadow-sm transition-all active:scale-[0.98]">
+                    Save Subscriber
+                </button>
+</div>
+</div>
+</div>
+<script>
+        function toggleSlideOver() {
+            const overlay = document.getElementById('slideOverOverlay');
+            const panel = document.getElementById('slideOverPanel');
+            
+            if (overlay.classList.contains('hidden')) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    overlay.classList.add('opacity-100');
+                    panel.classList.remove('translate-x-full');
+                    panel.classList.add('translate-x-0');
+                }, 10);
+            } else {
+                overlay.classList.add('opacity-0');
+                overlay.classList.remove('opacity-100');
+                panel.classList.add('translate-x-full');
+                panel.classList.remove('translate-x-0');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300);
+            }
+        }
+        
+        // Form is open by default as requested
+        // No hidden class on initial load
+    </script>
+</body></html>

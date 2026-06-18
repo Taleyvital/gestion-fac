@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meter Readings | AquaFacture</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #e2e8f0;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #006a61 !important;
+            ring: 2px;
+            ring-color: rgba(0, 106, 97, 0.2);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#bec6e0",
+                        "on-background": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#006a61",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#7c839b",
+                        "surface": "#f7f9fb",
+                        "surface-container-high": "#e6e8ea",
+                        "outline-variant": "#c6c6cd",
+                        "secondary-container": "#86f2e4",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "tertiary-container": "#00201c",
+                        "outline": "#76777d",
+                        "tertiary-fixed": "#71f8e4",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "on-tertiary-fixed": "#00201c",
+                        "on-secondary-fixed-variant": "#005049",
+                        "surface-tint": "#565e74",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-container": "#009485",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-fixed": "#131b2e",
+                        "on-tertiary-fixed-variant": "#005048",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "background": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-container": "#006f66",
+                        "surface-container": "#eceef0",
+                        "tertiary": "#000000",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "primary": "#000000",
+                        "on-secondary-fixed": "#00201d",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#45464d",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#89f5e7",
+                        "primary-container": "#131b2e",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#4fdbc8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col p-4 gap-2 z-50 overflow-y-auto">
+<div class="flex items-center gap-3 px-2 mb-6">
+<div class="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-on-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-secondary">AquaFacture</h1>
+<p class="text-[10px] uppercase tracking-widest text-outline">Water Management</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-body-sm" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-body-sm" href="#">
+<span class="material-symbols-outlined">group</span> Subscribers
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-body-sm" href="#">
+<span class="material-symbols-outlined">speed</span> Water Meters
+            </a>
+<a class="flex items-center gap-3 p-3 bg-secondary-container text-on-secondary-container rounded-lg font-medium font-body-sm" href="#">
+<span class="material-symbols-outlined">edit_note</span> Meter Readings
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-body-sm" href="#">
+<span class="material-symbols-outlined">payments</span> Tariffs
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-body-sm" href="#">
+<span class="material-symbols-outlined">receipt_long</span> Invoices
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-body-sm" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span> Payments
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-body-sm" href="#">
+<span class="material-symbols-outlined">analytics</span> Reports
+            </a>
+<div class="mt-4 pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-body-sm" href="#">
+<span class="material-symbols-outlined">person_outline</span> Users
+                </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-body-sm" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+                </a>
+</div>
+</nav>
+</aside>
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full h-16 px-gutter fixed top-0 left-64 right-0 bg-surface border-b border-outline-variant z-40 max-w-[calc(100%-16rem)]">
+<div class="flex items-center gap-4">
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-body-sm focus:ring-2 focus:ring-secondary/20" placeholder="Global search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">domain</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-semibold">Admin User</p>
+<p class="text-xs text-outline">Utility Manager</p>
+</div>
+<img class="w-9 h-9 rounded-full object-cover ring-2 ring-transparent group-hover:ring-secondary transition-all" data-alt="A professional headshot of a utility manager in a clean corporate setting, neutral lighting, soft bokeh background, high-end photography style consistent with a modern enterprise water management software aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDONJdwkfyJOV6dytykqjJ0qSX0X0z8cS2NDiVOZiJ_FUR8oQbIapO7PpIa9hYRnKL3r5lodakWA5sRDcV6jlDIfIL-6BxJEVe6miFI23CKOQW2Kqt7pLz1aytwu6ISZSNhTIFcEjoWKzxmQ80xNUQNmqhnmXBZxwsx0S5qOdI_8Vxe_Ns7PlgVxrET0-0xv6ALdeGgslDx0zmSl7ujz0H5XuARk10MIqgfl8Fe3O_qulUsu7EbN_kQh9f9tT843rEhSuMBlTFWj_q4"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="p-8 max-w-[1280px] mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface">Meter Readings</h2>
+<p class="text-on-surface-variant mt-1 font-body-lg">Register and track water consumption for subscribers.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container-high text-on-surface rounded-lg font-medium flex items-center gap-2 transition-all hover:bg-surface-variant">
+<span class="material-symbols-outlined text-xl">upload_file</span> Bulk Import
+                    </button>
+<button class="px-4 py-2 bg-secondary text-on-secondary rounded-lg font-medium flex items-center gap-2 shadow-sm hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-xl">add_circle</span> New Subscriber
+                    </button>
+</div>
+</div>
+<!-- Dashboard Bento Grid for Form & Stats -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+<!-- Registration Form -->
+<div class="lg:col-span-8 bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+<h3 class="font-semibold text-secondary flex items-center gap-2">
+<span class="material-symbols-outlined">history_edu</span> Register New Reading
+                        </h3>
+<span class="text-xs text-outline uppercase font-bold tracking-tighter">Form ID: MR-2023-901</span>
+</div>
+<form class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6" id="readingForm">
+<div class="md:col-span-2">
+<label class="block text-xs font-semibold text-outline uppercase mb-1">Subscriber Search/Select</label>
+<div class="relative">
+<select class="w-full rounded-lg border-outline-variant text-body-sm py-2.5 pl-3 pr-10 appearance-none bg-surface-container-lowest" id="subscriberSelect">
+<option disabled="" selected="" value="">Search by Name or Account Number...</option>
+<option data-meter="M-10294" data-prev="1458.2" value="S001">John Anderson (ACC-9921) - Residential</option>
+<option data-meter="M-22910" data-prev="892.4" value="S002">Maria Garcia (ACC-8812) - Commercial</option>
+<option data-meter="M-55122" data-prev="4301.0" value="S003">TechCorp Solutions (ACC-4410) - Industrial</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold text-outline uppercase mb-1">Meter Number</label>
+<input class="w-full rounded-lg border-outline-variant bg-surface-container-low text-body-sm py-2.5 focus:ring-0 cursor-not-allowed text-on-surface-variant font-medium" id="meterNumber" placeholder="Select subscriber..." readonly="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-outline uppercase mb-1">Reading Date</label>
+<input class="w-full rounded-lg border-outline-variant text-body-sm py-2.5 bg-surface-container-lowest" id="readingDate" type="date"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-outline uppercase mb-1">Previous Index (m³)</label>
+<input class="w-full rounded-lg border-outline-variant bg-surface-container-low text-body-sm py-2.5 font-mono text-secondary" id="prevIndex" readonly="" type="number"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-outline uppercase mb-1">Current Index (m³)</label>
+<input class="w-full rounded-lg border-outline-variant text-body-sm py-2.5 font-mono focus:border-secondary" id="currIndex" placeholder="0.0" step="0.1" type="number"/>
+</div>
+<!-- Calculation Output -->
+<div class="md:col-span-2 bg-secondary-container/20 border border-secondary-container rounded-xl p-6 transition-all duration-300" id="calculationBox">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-xs font-semibold text-on-secondary-container uppercase">Estimated Consumption</p>
+<h4 class="text-4xl font-bold text-on-secondary-container mt-1"><span id="consumptionVal">0.00</span> <span class="text-lg font-medium opacity-70">m³</span></h4>
+</div>
+<div class="text-right">
+<div class="hidden flex items-center gap-2 text-error bg-error-container/50 px-3 py-1.5 rounded-lg text-xs font-bold animate-pulse" id="warningMsg">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">warning</span>
+                                        INDEX MISMATCH
+                                    </div>
+<p class="text-sm text-on-secondary-container mt-2" id="statusMsg">Ready for submission</p>
+</div>
+</div>
+</div>
+<div class="md:col-span-2 flex justify-end gap-3 mt-2">
+<button class="px-6 py-2 text-on-surface-variant hover:text-on-surface font-medium transition-colors" type="reset">Clear</button>
+<button class="px-8 py-2.5 bg-secondary text-on-secondary rounded-lg font-bold shadow-md hover:bg-opacity-90 active:scale-95 transition-all" type="submit">
+                                Register Reading
+                            </button>
+</div>
+</form>
+</div>
+<!-- Stats/Context Sidebar -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<div class="bg-secondary p-6 rounded-xl text-on-secondary shadow-lg relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="text-sm font-medium opacity-80 mb-4">Reading Accuracy Goal</h4>
+<div class="text-3xl font-bold mb-2">98.2%</div>
+<div class="w-full bg-white/20 h-2 rounded-full mb-4 overflow-hidden">
+<div class="bg-white h-full" style="width: 98.2%"></div>
+</div>
+<p class="text-xs opacity-70 leading-relaxed">System precision based on verified consumption patterns and IoT-enabled meters.</p>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-9xl opacity-10 rotate-12">monitoring</span>
+</div>
+<div class="bg-white border border-outline-variant rounded-xl p-6 shadow-sm">
+<h4 class="font-semibold text-on-surface mb-4">Verification Steps</h4>
+<ul class="space-y-4">
+<li class="flex gap-3">
+<span class="w-6 h-6 rounded-full bg-secondary/10 text-secondary flex items-center justify-center text-xs font-bold shrink-0">1</span>
+<p class="text-sm text-on-surface-variant">Verify physical meter seal integrity.</p>
+</li>
+<li class="flex gap-3">
+<span class="w-6 h-6 rounded-full bg-secondary/10 text-secondary flex items-center justify-center text-xs font-bold shrink-0">2</span>
+<p class="text-sm text-on-surface-variant">Ensure no reverse-flow indicators are present.</p>
+</li>
+<li class="flex gap-3">
+<span class="w-6 h-6 rounded-full bg-secondary/10 text-secondary flex items-center justify-center text-xs font-bold shrink-0">3</span>
+<p class="text-sm text-on-surface-variant">Cross-check photo evidence if available.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Reading History Table -->
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h3 class="text-lg font-bold text-on-surface">Reading History</h3>
+<p class="text-sm text-on-surface-variant" id="historyLabel">Historical data for the selected meter</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex border border-outline-variant rounded-lg overflow-hidden">
+<button class="px-3 py-1.5 bg-surface-container-high text-on-surface text-xs font-bold">ALL</button>
+<button class="px-3 py-1.5 hover:bg-surface text-on-surface-variant text-xs font-medium border-l border-outline-variant">2023</button>
+<button class="px-3 py-1.5 hover:bg-surface text-on-surface-variant text-xs font-medium border-l border-outline-variant">2022</button>
+</div>
+<button class="p-2 text-outline hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse" id="historyTable">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-6 py-4 text-xs font-bold text-outline uppercase tracking-wider">Date</th>
+<th class="px-6 py-4 text-xs font-bold text-outline uppercase tracking-wider">Meter ID</th>
+<th class="px-6 py-4 text-xs font-bold text-outline uppercase tracking-wider">Previous</th>
+<th class="px-6 py-4 text-xs font-bold text-outline uppercase tracking-wider">Current</th>
+<th class="px-6 py-4 text-xs font-bold text-outline uppercase tracking-wider text-right">Consumption</th>
+<th class="px-6 py-4 text-xs font-bold text-outline uppercase tracking-wider text-center">Status</th>
+<th class="px-6 py-4 text-xs font-bold text-outline uppercase tracking-wider text-center">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 text-sm font-medium">Aug 14, 2023</td>
+<td class="px-6 py-4 text-sm font-mono text-outline">M-10294</td>
+<td class="px-6 py-4 text-sm font-mono">1420.5</td>
+<td class="px-6 py-4 text-sm font-mono">1458.2</td>
+<td class="px-6 py-4 text-sm font-mono font-bold text-right text-secondary">37.7 m³</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-700 uppercase">Verified</span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-outline hover:text-on-surface"><span class="material-symbols-outlined text-lg">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 text-sm font-medium">Jul 12, 2023</td>
+<td class="px-6 py-4 text-sm font-mono text-outline">M-10294</td>
+<td class="px-6 py-4 text-sm font-mono">1385.0</td>
+<td class="px-6 py-4 text-sm font-mono">1420.5</td>
+<td class="px-6 py-4 text-sm font-mono font-bold text-right text-secondary">35.5 m³</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-700 uppercase">Verified</span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-outline hover:text-on-surface"><span class="material-symbols-outlined text-lg">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 text-sm font-medium">Jun 10, 2023</td>
+<td class="px-6 py-4 text-sm font-mono text-outline">M-10294</td>
+<td class="px-6 py-4 text-sm font-mono">1340.2</td>
+<td class="px-6 py-4 text-sm font-mono">1385.0</td>
+<td class="px-6 py-4 text-sm font-mono font-bold text-right text-secondary">44.8 m³</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-700 uppercase">Verified</span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-outline hover:text-on-surface"><span class="material-symbols-outlined text-lg">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-outline-variant bg-surface-container-low text-center">
+<button class="text-sm font-bold text-secondary hover:underline">View All Records</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Success Toast (Hidden by default) -->
+<div class="fixed bottom-8 right-8 bg-inverse-surface text-inverse-on-surface px-6 py-4 rounded-xl shadow-2xl flex items-center gap-4 translate-y-24 transition-all duration-300 pointer-events-none opacity-0" id="toast">
+<span class="material-symbols-outlined text-secondary-container">check_circle</span>
+<div>
+<p class="font-bold text-sm">Reading Recorded</p>
+<p class="text-xs opacity-70">The consumption has been calculated and stored.</p>
+</div>
+</div>
+<script>
+        const subscriberSelect = document.getElementById('subscriberSelect');
+        const meterNumberInput = document.getElementById('meterNumber');
+        const prevIndexInput = document.getElementById('prevIndex');
+        const currIndexInput = document.getElementById('currIndex');
+        const consumptionVal = document.getElementById('consumptionVal');
+        const warningMsg = document.getElementById('warningMsg');
+        const statusMsg = document.getElementById('statusMsg');
+        const calculationBox = document.getElementById('calculationBox');
+        const historyLabel = document.getElementById('historyLabel');
+        const readingForm = document.getElementById('readingForm');
+        const toast = document.getElementById('toast');
+
+        // Set default date to today
+        document.getElementById('readingDate').valueAsDate = new Date();
+
+        subscriberSelect.addEventListener('change', (e) => {
+            const selected = e.target.options[e.target.selectedIndex];
+            const meter = selected.getAttribute('data-meter');
+            const prev = selected.getAttribute('data-prev');
+            
+            meterNumberInput.value = meter;
+            prevIndexInput.value = prev;
+            historyLabel.textContent = `Historical data for meter ${meter}`;
+            
+            updateCalculations();
+        });
+
+        function updateCalculations() {
+            const prev = parseFloat(prevIndexInput.value) || 0;
+            const curr = parseFloat(currIndexInput.value) || 0;
+            const consumption = curr - prev;
+
+            if (currIndexInput.value === '') {
+                consumptionVal.textContent = '0.00';
+                warningMsg.classList.add('hidden');
+                calculationBox.classList.remove('bg-error-container/20', 'border-error');
+                statusMsg.textContent = 'Ready for submission';
+                statusMsg.classList.remove('text-error');
+                return;
+            }
+
+            consumptionVal.textContent = consumption.toFixed(2);
+
+            if (consumption < 0) {
+                warningMsg.classList.remove('hidden');
+                calculationBox.classList.add('bg-error-container/20', 'border-error');
+                calculationBox.classList.remove('bg-secondary-container/20', 'border-secondary-container');
+                statusMsg.textContent = 'Invalid index sequence';
+                statusMsg.classList.add('text-error');
+            } else {
+                warningMsg.classList.add('hidden');
+                calculationBox.classList.add('bg-secondary-container/20', 'border-secondary-container');
+                calculationBox.classList.remove('bg-error-container/20', 'border-error');
+                statusMsg.textContent = 'Valid reading';
+                statusMsg.classList.remove('text-error');
+            }
+        }
+
+        currIndexInput.addEventListener('input', updateCalculations);
+
+        readingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const curr = parseFloat(currIndexInput.value);
+            const prev = parseFloat(prevIndexInput.value);
+
+            if (isNaN(curr) || curr < prev) {
+                alert('Please provide a valid current index greater than the previous index.');
+                return;
+            }
+
+            // Simulate submission
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                readingForm.reset();
+                updateCalculations();
+            }, 3000);
+        });
+    </script>
+</body></html>
