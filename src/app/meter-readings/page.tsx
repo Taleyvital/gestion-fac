@@ -45,7 +45,7 @@ export default function MeterReadingsPage() {
     setCurrIndexInput('');
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedSubId || currIndexInput === '') {
       alert('Please select a subscriber and input a current index.');
@@ -57,7 +57,7 @@ export default function MeterReadingsPage() {
       return;
     }
 
-    const success = addMeterReading({
+    const success = await addMeterReading({
       subscriberId: selectedSubId,
       readingDate,
       currIndex: parseFloat(currIndexInput)
@@ -68,7 +68,7 @@ export default function MeterReadingsPage() {
       setShowToast(true);
       setCurrIndexInput('');
       setSelectedSubId('');
-      
+
       // Auto-hide toast after 3 seconds
       setTimeout(() => {
         setShowToast(false);
@@ -110,7 +110,7 @@ export default function MeterReadingsPage() {
 
       {/* Main Form & Stats Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
+
         {/* Readings Registration Form */}
         <div className="lg:col-span-8 bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between">
           <div className="p-4 border-b border-outline-variant bg-surface-container-low/60 flex items-center justify-between">
@@ -205,13 +205,12 @@ export default function MeterReadingsPage() {
             </div>
 
             {/* Calculations Box */}
-            <div className={`border rounded-xl p-6 transition-all duration-300 ${
-              selectedSubId === ''
+            <div className={`border rounded-xl p-6 transition-all duration-300 ${selectedSubId === ''
                 ? 'bg-surface-container border-outline-variant/40'
                 : isMismatch
-                ? 'bg-error-container/20 border-error text-error'
-                : 'bg-secondary-container/20 border-secondary-container text-on-secondary-container'
-            }`}>
+                  ? 'bg-error-container/20 border-error text-error'
+                  : 'bg-secondary-container/20 border-secondary-container text-on-secondary-container'
+              }`}>
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-wider">Estimated Consumption</p>
@@ -235,8 +234,8 @@ export default function MeterReadingsPage() {
                     {selectedSubId === ''
                       ? 'Select subscriber to begin'
                       : isMismatch
-                      ? 'Invalid sequence: current reading is less than previous index.'
-                      : 'Ready for invoice calculation'}
+                        ? 'Invalid sequence: current reading is less than previous index.'
+                        : 'Ready for invoice calculation'}
                   </p>
                 </div>
               </div>
@@ -259,7 +258,7 @@ export default function MeterReadingsPage() {
                 disabled={!selectedSubId || currIndexInput === '' || isMismatch}
                 className="px-8 py-2.5 bg-secondary text-white rounded-lg font-bold text-xs shadow-md hover:opacity-95 active:scale-95 transition-all disabled:opacity-50 disabled:pointer-events-none"
               >
-                Register Reading
+                inscription Reading
               </button>
             </div>
           </form>
@@ -378,9 +377,8 @@ export default function MeterReadingsPage() {
 
       {/* Success Toast */}
       <div
-        className={`fixed bottom-8 right-8 bg-inverse-surface text-inverse-on-surface px-6 py-4 rounded-xl shadow-2xl flex items-center gap-4 transition-all duration-500 z-50 transform ${
-          showToast ? 'translate-y-0 opacity-100' : 'translate-y-24 opacity-0 pointer-events-none'
-        }`}
+        className={`fixed bottom-8 right-8 bg-inverse-surface text-inverse-on-surface px-6 py-4 rounded-xl shadow-2xl flex items-center gap-4 transition-all duration-500 z-50 transform ${showToast ? 'translate-y-0 opacity-100' : 'translate-y-24 opacity-0 pointer-events-none'
+          }`}
       >
         <CheckCircle className="w-6 h-6 text-[#86f2e4] fill-current" />
         <div>
