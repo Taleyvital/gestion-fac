@@ -27,19 +27,19 @@ export const SideNavBar: React.FC = () => {
   const pathname = usePathname();
 
   const mainNavItems: NavItem[] = [
-    { name: 'Dashboard', href: '/', icon: LayoutDashboard },
-    { name: 'Subscribers', href: '/subscribers', icon: Users },
-    { name: 'Water Meters', href: '#', icon: Gauge },
-    { name: 'Meter Readings', href: '/meter-readings', icon: FileEdit },
-    { name: 'Tariffs', href: '#', icon: CreditCard },
-    { name: 'Invoices', href: '/invoices', icon: FileText },
-    { name: 'Payments', href: '#', icon: Wallet },
-    { name: 'Reports', href: '#', icon: BarChart2 }
+    { name: 'Tableau de bord', href: '/', icon: LayoutDashboard },
+    { name: 'Abonnés', href: '/subscribers', icon: Users },
+    { name: 'Compteurs d\'eau', href: '/meters', icon: Gauge },
+    { name: 'Relevés', href: '/meter-readings', icon: FileEdit },
+    { name: 'Tarifs', href: '/tariffs', icon: CreditCard },
+    { name: 'Factures', href: '/invoices', icon: FileText },
+    { name: 'Paiements', href: '/payments', icon: Wallet },
+    { name: 'Rapports', href: '/reports', icon: BarChart2 }
   ];
 
   const bottomNavItems: NavItem[] = [
-    { name: 'Users', href: '#', icon: User },
-    { name: 'Settings', href: '#', icon: Settings }
+    { name: 'Utilisateurs', href: '#', icon: User },
+    { name: 'Paramètres', href: '#', icon: Settings }
   ];
 
   const isLinkActive = (href: string) => {
@@ -57,8 +57,8 @@ export const SideNavBar: React.FC = () => {
           <Droplet className="w-6 h-6 fill-current text-white" />
         </div>
         <div>
-          <h1 className="font-sans text-lg font-bold text-secondary leading-none">AquaFacture</h1>
-          <p className="text-on-surface-variant text-[11px] uppercase tracking-wider font-semibold mt-0.5">Water Management</p>
+          <h1 className="font-sans text-lg font-bold text-secondary leading-none">Gestion-fac</h1>
+          <p className="text-on-surface-variant text-[11px] uppercase tracking-wider font-semibold mt-0.5">Gestion de l'Eau</p>
         </div>
       </div>
 

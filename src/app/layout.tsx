@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/context/AppContext";
-import SideNavBar from "@/components/SideNavBar";
-import TopAppBar from "@/components/TopAppBar";
+
 
 const inter = Inter({
   variable: "--font-inter",
@@ -18,8 +17,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AquaFacture | Water Management & Billing SaaS",
-  description: "Real-time water utility billing, subscription analytics, and infrastructure oversight.",
+  title: "Gestion-fac | SaaS de Gestion de l'Eau & Facturation",
+  description: "Facturation de l'eau en temps réel, analyses des abonnements et supervision de l'infrastructure.",
 };
 
 export default function RootLayout({
@@ -29,24 +28,12 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="fr"
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans text-on-surface bg-surface">
         <AppProvider>
-          {/* Sidebar Navigation */}
-          <SideNavBar />
-          
-          {/* Main Content Area */}
-          <div className="ml-64 min-h-screen flex flex-col bg-surface print:m-0 print:p-0">
-            {/* Header Toolbar */}
-            <TopAppBar />
-            
-            {/* Page Canvas */}
-            <main className="flex-1 print:m-0 print:p-0">
-              {children}
-            </main>
-          </div>
+          {children}
         </AppProvider>
       </body>
     </html>

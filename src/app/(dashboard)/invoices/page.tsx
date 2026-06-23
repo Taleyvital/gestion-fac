@@ -36,9 +36,9 @@ export default function InvoicesListPage() {
     <div className="p-8 max-w-[1280px] mx-auto space-y-8 min-h-[calc(100vh-4rem)]">
       {/* Page Header */}
       <div>
-        <h2 className="text-3xl font-bold tracking-tight text-on-surface">Invoices</h2>
+        <h2 className="text-3xl font-bold tracking-tight text-on-surface">Factures</h2>
         <p className="text-on-surface-variant mt-1 text-sm font-medium">
-          Manage water utility bills, track outstanding dues, and record customer payments.
+          Gérez les factures d'eau, suivez les impayés et enregistrez les paiements clients.
         </p>
       </div>
 
@@ -48,7 +48,7 @@ export default function InvoicesListPage() {
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant/70" />
           <input
             type="text"
-            placeholder="Search by invoice ID, name, customer ID..."
+            placeholder="Rechercher par ID de facture, nom, ID client..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full bg-white border border-outline-variant/50 rounded-lg pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/20 placeholder:text-on-surface-variant/60"
@@ -61,7 +61,7 @@ export default function InvoicesListPage() {
               filterStatus === 'all' ? 'bg-secondary text-white' : 'text-on-surface-variant hover:bg-surface-container'
             }`}
           >
-            ALL
+            TOUT
           </button>
           <button
             onClick={() => setFilterStatus('Paid')}
@@ -69,7 +69,7 @@ export default function InvoicesListPage() {
               filterStatus === 'Paid' ? 'bg-secondary text-white' : 'text-on-surface-variant hover:bg-surface-container'
             }`}
           >
-            PAID
+            PAYÉ
           </button>
           <button
             onClick={() => setFilterStatus('Pending')}
@@ -77,7 +77,7 @@ export default function InvoicesListPage() {
               filterStatus === 'Pending' ? 'bg-secondary text-white' : 'text-on-surface-variant hover:bg-surface-container'
             }`}
           >
-            PENDING
+            EN ATTENTE
           </button>
           <button
             onClick={() => setFilterStatus('Overdue')}
@@ -85,7 +85,7 @@ export default function InvoicesListPage() {
               filterStatus === 'Overdue' ? 'bg-secondary text-white' : 'text-on-surface-variant hover:bg-surface-container'
             }`}
           >
-            OVERDUE
+            EN RETARD
           </button>
         </div>
       </div>
@@ -96,13 +96,13 @@ export default function InvoicesListPage() {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-surface-container-low border-b border-outline-variant font-bold text-xs uppercase tracking-wider text-on-surface-variant">
-                <th className="px-6 py-4">Invoice ID</th>
-                <th className="px-6 py-4">Subscriber</th>
-                <th className="px-6 py-4">Billing Date</th>
-                <th className="px-6 py-4">Due Date</th>
-                <th className="px-6 py-4">Consumption</th>
-                <th className="px-6 py-4">Amount</th>
-                <th className="px-6 py-4">Status</th>
+                <th className="px-6 py-4">ID Facture</th>
+                <th className="px-6 py-4">Abonné</th>
+                <th className="px-6 py-4">Date de facturation</th>
+                <th className="px-6 py-4">Date d'échéance</th>
+                <th className="px-6 py-4">Consommation</th>
+                <th className="px-6 py-4">Montant</th>
+                <th className="px-6 py-4">Statut</th>
                 <th className="px-6 py-4 text-right">Actions</th>
               </tr>
             </thead>
@@ -110,7 +110,7 @@ export default function InvoicesListPage() {
               {filteredInvoices.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="px-6 py-12 text-center text-on-surface-variant text-sm">
-                    No invoices found.
+                    Aucune facture trouvée.
                   </td>
                 </tr>
               ) : (
@@ -125,7 +125,7 @@ export default function InvoicesListPage() {
                     <td className="px-6 py-4 text-xs font-mono text-on-surface-variant">{inv.issueDate}</td>
                     <td className="px-6 py-4 text-xs font-mono text-on-surface-variant">{inv.dueDate}</td>
                     <td className="px-6 py-4 text-xs font-mono text-on-surface font-semibold">{inv.consumption.toFixed(1)} m³</td>
-                    <td className="px-6 py-4 font-mono font-bold text-on-surface">${inv.totalAmount.toFixed(2)}</td>
+                    <td className="px-6 py-4 font-mono font-bold text-on-surface">{inv.totalAmount.toFixed(2)} FCFA</td>
                     <td className="px-6 py-4">
                       <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase ${
                         inv.status === 'Paid'
@@ -141,7 +141,7 @@ export default function InvoicesListPage() {
                         ) : (
                           <Clock className="w-3.5 h-3.5" />
                         )}
-                        {inv.status}
+                        {inv.status === 'Paid' ? 'Payé' : inv.status === 'Overdue' ? 'En retard' : 'En attente'}
                       </span>
                     </td>
                     <td className="px-6 py-4 text-right">
@@ -151,14 +151,14 @@ export default function InvoicesListPage() {
                           className="px-3 py-1 bg-secondary text-white rounded text-xs font-bold hover:opacity-90 flex items-center gap-1.5 ml-auto transition-opacity"
                         >
                           <CreditCard className="w-3.5 h-3.5" />
-                          Pay
+                          Payer
                         </button>
                       ) : (
                         <Link
                           href={`/invoices/${inv.id}`}
                           className="text-xs text-on-surface-variant hover:text-secondary font-bold underline"
                         >
-                          Details
+                          Détails
                         </Link>
                       )}
                     </td>
@@ -172,7 +172,7 @@ export default function InvoicesListPage() {
         {/* Pagination bar */}
         <div className="flex items-center justify-between px-6 py-4 bg-surface-container-lowest border-t border-outline-variant/60">
           <p className="text-xs text-on-surface-variant font-medium">
-            Showing {filteredInvoices.length} of {invoices.length} invoices
+            Affichage de {filteredInvoices.length} sur {invoices.length} factures
           </p>
           <div className="flex gap-2">
             <button className="p-1.5 border border-outline-variant rounded hover:bg-surface-container transition-colors text-on-surface-variant disabled:opacity-50" disabled>

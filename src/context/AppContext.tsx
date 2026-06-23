@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { supabase } from '../utils/supabaseClient';
+import { User } from '@supabase/supabase-js';
 import {
   Subscriber,
   MeterReading,
@@ -10,6 +11,8 @@ import {
 } from '../utils/mockData';
 
 interface AppContextType {
+  user: User | null;
+  isLoadingAuth: boolean;
   subscribers: Subscriber[];
   readings: MeterReading[];
   invoices: Invoice[];
@@ -22,6 +25,7 @@ interface AppContextType {
   }) => Promise<boolean>;
   payInvoice: (invoiceId: string) => Promise<void>;
   deleteAlert: (alertId: string) => Promise<void>;
+  signOut: () => Promise<void>;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -82,6 +86,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [readings, setReadings] = useState<MeterReading[]>([]);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [alerts, setAlerts] = useState<SystemAlert[]>([]);
+  const [user, setUser] = useState<User | null>(null);
+  const [isLoadingAuth, setIsLoadingAuth] = useState(true);
+
+  // Supabase Auth Listener
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user ?? null);
+      setIsLoadingAuth(false);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+      setIsLoadingAuth(false);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
 
   // Fetch initial data from Supabase tables on mount
   useEffect(() => {
@@ -322,9 +343,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setAlerts((prev) => prev.filter((al) => al.id !== alertId));
   };
 
+  const signOut = async () => {
+    await supabase.auth.signOut();
+  };
+
   return (
     <AppContext.Provider
       value={{
+        user,
+        isLoadingAuth,
         subscribers,
         readings,
         invoices,
@@ -332,7 +359,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addSubscriber,
         addMeterReading,
         payInvoice,
-        deleteAlert
+        deleteAlert,
+        signOut
       }}
     >
       {children}

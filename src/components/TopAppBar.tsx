@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Search, Bell, Building, Check } from 'lucide-react';
+import { Search, Bell, Building, Check, User, LogOut } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export const TopAppBar: React.FC = () => {
-  const { alerts, deleteAlert } = useApp();
+  const { alerts, deleteAlert, signOut, user } = useApp();
   const [showNotifications, setShowNotifications] = useState(false);
 
   const criticalAlerts = alerts.filter(a => a.severity === 'critical');
@@ -18,7 +18,7 @@ export const TopAppBar: React.FC = () => {
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" />
           <input
             className="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/20 h-10 placeholder:text-on-surface-variant/70"
-            placeholder="Search meters, subscribers or invoices..."
+            placeholder="Rechercher compteurs, abonnés ou factures..."
             type="text"
           />
         </div>
@@ -42,14 +42,14 @@ export const TopAppBar: React.FC = () => {
           {showNotifications && (
             <div className="absolute right-0 mt-2 w-80 bg-white border border-outline-variant rounded-xl shadow-lg p-4 z-50">
               <div className="flex items-center justify-between mb-3 pb-2 border-b border-outline-variant">
-                <span className="font-bold text-sm">System Notifications</span>
+                <span className="font-bold text-sm">Notifications Système</span>
                 <span className="text-xs bg-error-container text-error px-2 py-0.5 rounded-full font-bold uppercase">
-                  {criticalAlerts.length} Critical
+                  {criticalAlerts.length} Critique{criticalAlerts.length > 1 ? 's' : ''}
                 </span>
               </div>
               <div className="space-y-3 max-h-60 overflow-y-auto">
                 {alerts.length === 0 ? (
-                  <p className="text-xs text-on-surface-variant text-center py-4">No active infrastructure alerts.</p>
+                  <p className="text-xs text-on-surface-variant text-center py-4">Aucune alerte d'infrastructure active.</p>
                 ) : (
                   alerts.map((alert) => (
                     <div
@@ -67,7 +67,7 @@ export const TopAppBar: React.FC = () => {
                       <button
                         onClick={() => deleteAlert(alert.id)}
                         className="text-on-surface-variant hover:text-secondary h-fit self-start p-0.5 rounded hover:bg-surface-container-high"
-                        title="Dismiss"
+                        title="Ignorer"
                       >
                         <Check className="w-3.5 h-3.5" />
                       </button>
@@ -90,15 +90,24 @@ export const TopAppBar: React.FC = () => {
         {/* User Card */}
         <div className="flex items-center gap-3 cursor-pointer group">
           <div className="text-right hidden sm:block">
-            <p className="text-sm font-semibold leading-none group-hover:text-secondary transition-colors">James Waterhouse</p>
-            <p className="text-[11px] text-on-surface-variant mt-1">Admin Manager</p>
+            <p className="text-sm font-semibold leading-none group-hover:text-secondary transition-colors">
+              {user?.user_metadata?.username || 'Responsable Admin'}
+            </p>
+            <p className="text-[11px] text-on-surface-variant mt-1">{user?.email || 'admin@gestion-fac.io'}</p>
           </div>
-          <img
-            className="w-10 h-10 rounded-full border border-outline-variant object-cover group-hover:border-secondary transition-colors"
-            alt="James Waterhouse Avatar"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF3h8Qmp6YksXnNClt22pI1w4BanH0H2UkSAy2SH6ASQPk6JnhCj77WWdMTsXXdVKCI_5aahq5LMfTXNc9R99-oiRYqOAnj0pJA9c3QVKR3fB34x0x-IGlggs7Kf15do63dhi2uFMgTwWgDMeDkbntJBizSKXLIeB8FdkM4rS9KuJcx45SGkjAO4MNn-GRvll1EZPzwTUmQ1ba2XFohbRJS9hbjpi37rWVKOj2_oWFfSZ8buZe5OqD3JjFCSJOGWEzDHJotDxyQ85E"
-          />
+          <div className="w-10 h-10 rounded-full border border-outline-variant bg-surface-container-high flex items-center justify-center text-on-surface-variant group-hover:border-secondary group-hover:text-secondary transition-colors">
+            <User className="w-5 h-5" />
+          </div>
         </div>
+
+        {/* Logout Button */}
+        <button
+          onClick={signOut}
+          className="w-10 h-10 flex items-center justify-center rounded-full bg-error-container/20 text-error hover:bg-error-container transition-colors ml-2"
+          title="Se déconnecter"
+        >
+          <LogOut className="w-5 h-5" />
+        </button>
       </div>
     </header>
   );
